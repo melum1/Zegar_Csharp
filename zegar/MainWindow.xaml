@@ -18,7 +18,7 @@
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        
+
         <TextBlock Text="Polska"
                    Grid.Row="0"
                    Grid.Column="0"
@@ -28,26 +28,29 @@
                    FontFamily="Book Antiqua"
                    Foreground="White"
                    Margin="54,30,0,0" 
-                   HorizontalAlignment="Left"/>
-        
+                   HorizontalAlignment="Center"
+
+                   />
+
         <TextBlock x:Name="TxtGodzina"
                    FontSize="60"
                    Grid.Row="1"
-                   FontWeight="Bold"
                    FontStyle="Italic"
                    FontFamily="Book Antiqua"
-                   Foreground="White"
-                   HorizontalAlignment="Left"
+                   Foreground="#FF7C8A7C"
+                   HorizontalAlignment="Center"
                    Margin="54,0,0,0"
-                   VerticalAlignment="Center"
+                   VerticalAlignment="Top"
                    Text="abc"/>
         <StackPanel 
                    Grid.Row="2"
-                   Margin="50"
+                   Grid.Column="0" 
+                   Grid.ColumnSpan="2"
+                   Margin="0,0,0,30"
+                   VerticalAlignment="Bottom"
+                   HorizontalAlignment="Center"
                     >
-                   
             <TextBlock x:Name="TxtData"
-                   
                    FontFamily="Book Antiqua"
                    FontSize="22"
                    Foreground="#FF7C8A7C"
@@ -59,37 +62,40 @@
                    Foreground="#FF7C8A7C"
                    Text="bdc"/>
         </StackPanel>
-          
+
         <TextBlock Text=" Tokio " 
                    Grid.Row ="0"
+                   Grid.RowSpan="2"
                    Grid.Column ="1"
                    FontSize="60"
                    FontWeight="Bold"
                    FontStyle="Italic"
                    FontFamily="Book Antiqua"
                    Foreground="White"
-                   Margin="54,30,0,0" 
-                   HorizontalAlignment="Left"
+                   Margin="93,30,0,168" 
+                   HorizontalAlignment="Center"
                     />
         <TextBlock x:Name="TxtGodzinaJap"
                    FontSize="60"
                    Grid.Row="1"
-                   Grid.Column ="1"
-                   FontWeight="Bold"
+                   Grid.Column ="1" 
                    FontStyle="Italic"
                    FontFamily="Book Antiqua"
-                   Foreground="White"
-                   HorizontalAlignment="Left"
-                   Margin="54,0,0,0"
-                   VerticalAlignment="Center"
+                   Foreground="#FF7C8A7C"
+                   HorizontalAlignment="Center"
+                   Margin="94,5,0,0"
+                   VerticalAlignment="Top"
                    Text="cba"/>
-        
+
 
         <Button x:Name="BtnFormat"
-                Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2"
-                Content="Przełącz"
+                Grid.Row="3" 
+                Grid.Column="0" 
+                Grid.ColumnSpan="2"
+                Content="Przełącz na 12h"
                 Click="Btn_Click"
                 Padding="15,8"
+                Foreground="#FF242B21"
                 FontSize="14"
                 Margin="0,0,0,30"
                 VerticalAlignment="Top"

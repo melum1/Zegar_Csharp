@@ -32,11 +32,11 @@ namespace zegar
 
             // Tworzy stoper odświeżający czas co 1 sekundę
             _stoper = new DispatcherTimer();
-            _stoper.Interval = TimeSpan.FromSeconds(1);
-            _stoper.Tick += GdyMinieSekunda;
+            _stoper.Interval = TimeSpan.FromSeconds(30);
+            _stoper.Tick += GdyMinieCzas;
             _stoper.Start();
         }
-        private void GdyMinieSekunda(object sender,EventArgs e)
+        private void GdyMinieCzas(object sender,EventArgs e)
         {
             OdswiezCzas();
         }
@@ -47,12 +47,13 @@ namespace zegar
 
             if (_czyFormat24h == true)
             {
-                BtnFormat.Content = "Przełącz na 12h";
+                BtnFormat.Content = "Przełącz na 12h ";
             }
             else
             {
                 BtnFormat.Content = " Przełącz na 24h ";
             }
+            OdswiezCzas();
         }
         private void OdswiezCzas()
         {
@@ -61,17 +62,17 @@ namespace zegar
 
             if (_czyFormat24h == true)
             {
-                TxtGodzina.Text = teraz.ToString("HH:mm:ss");
-                TxtGodzinaJap.Text = terazTokio.ToString("HH:mm:ss");
+                TxtGodzina.Text = teraz.ToString("HH:mm");
+                TxtGodzinaJap.Text = terazTokio.ToString("HH:mm");
             }
             else
             {
-                TxtGodzina.Text = teraz.ToString("hh:mm:ss tt");
-                TxtGodzinaJap.Text = terazTokio.ToString("hh:mm:ss tt");
+                TxtGodzina.Text = teraz.ToString("hh:mm tt");
+                TxtGodzinaJap.Text = terazTokio.ToString("hh:mm tt");
             }
             
-            TxtData.Text = teraz.ToString("dddd, d MMMM yyyy", new CultureInfo("pl-PL"));
-            TxtDataAng.Text = teraz.ToString("dddd,d MMMM yyyy", new CultureInfo("en-Us"));
+            TxtData.Text = teraz.ToString("dddd, d MMMM yyyy", new CultureInfo("pl-Pl"));
+            TxtDataAng.Text = teraz.ToString("dddd, d MMMM yyyy", new CultureInfo("en-Us"));
         }
     }
 }
