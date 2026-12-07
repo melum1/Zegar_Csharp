@@ -55,6 +55,14 @@ namespace zegar
             }
             OdswiezCzas();
         }
+        private void Warszawa_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+        private void Briston_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
         private void OdswiezCzas()
         {
             DateTime teraz = DateTime.Now;

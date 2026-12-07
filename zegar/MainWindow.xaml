@@ -5,15 +5,16 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:zegar"
         mc:Ignorable="d"
-        Title="Zegar" Height="520" Width="850" Background="#FF2D352F">
+        Title="Zegar" Height="520" Width="872" Background="#FF2D352F">
     <Grid>
         <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
@@ -27,7 +28,7 @@
                    FontStyle="Italic"
                    FontFamily="Book Antiqua"
                    Foreground="White"
-                   Margin="54,30,0,0" 
+                   Margin="00,30,0,0" 
                    HorizontalAlignment="Center"
 
                    />
@@ -39,13 +40,13 @@
                    FontFamily="Book Antiqua"
                    Foreground="#FF7C8A7C"
                    HorizontalAlignment="Center"
-                   Margin="54,0,0,0"
+                   Margin="0,0,0,0"
                    VerticalAlignment="Top"
                    Text="abc"/>
         <StackPanel 
                    Grid.Row="2"
-                   Grid.Column="0" 
-                   Grid.ColumnSpan="2"
+                   Grid.Column="1" 
+                   Grid.ColumnSpan="1"
                    Margin="0,0,0,30"
                    VerticalAlignment="Bottom"
                    HorizontalAlignment="Center"
@@ -72,7 +73,7 @@
                    FontStyle="Italic"
                    FontFamily="Book Antiqua"
                    Foreground="White"
-                   Margin="93,30,0,168" 
+                   Margin="00,30,0,168" 
                    HorizontalAlignment="Center"
                     />
         <TextBlock x:Name="TxtGodzinaJap"
@@ -83,15 +84,44 @@
                    FontFamily="Book Antiqua"
                    Foreground="#FF7C8A7C"
                    HorizontalAlignment="Center"
-                   Margin="94,5,0,0"
+                   Margin="0,5,0,0"
                    VerticalAlignment="Top"
                    Text="cba"/>
+        
+        <TextBlock x:Name="Odp"
+                   FontSize="60"
+                   Grid.Row="1"
+                   Grid.Column ="2" 
+                   FontStyle="Italic"
+                   FontFamily="Book Antiqua"
+                   Foreground="#FF7C8A7C"
+                   HorizontalAlignment="Center"
+                   Margin="0,5,0,0"
+                   VerticalAlignment="Top"
+                   Text="odpowiedz:"/>
+
+        <TextBlock x:Name="Wynik">
+            
+        </TextBlock>
+        
+        <TextBlock Text=" Pogoda " 
+                   Grid.Row ="0"
+                   Grid.RowSpan="2"
+                   Grid.Column ="2"
+                   FontSize="60"
+                   FontWeight="Bold"
+                   FontStyle="Italic"
+                   FontFamily="Book Antiqua"
+                   Foreground="White"
+                   Margin="00,30,0,168" 
+                   HorizontalAlignment="Center"
+            />
 
 
         <Button x:Name="BtnFormat"
                 Grid.Row="3" 
-                Grid.Column="0" 
-                Grid.ColumnSpan="2"
+                Grid.Column="1" 
+                Grid.ColumnSpan="1"
                 Content="Przełącz na 12h"
                 Click="Btn_Click"
                 Padding="15,8"
@@ -103,10 +133,49 @@
                 FontFamily="Book Antiqua"
                 BorderThickness="0">
             <Button.Resources>
+
                 <Style TargetType="Border">
                     <Setter Property="CornerRadius" Value="15"/>
                 </Style>
             </Button.Resources>
+        </Button>
+        <Button x:Name="BtnW"
+                Grid.Column="2"
+                Grid.Row="2"
+                BorderThickness="0"
+                Content="Warszawa"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                FontFamily="Book Antiqua"
+                Foreground="#FF242B21"
+                Click="Warszawa_Click"
+                FontSize="20"
+                Padding="15,8"
+                >
+            <Button.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="15"/>
+                </Style>
+            </Button.Resources>
+        </Button>
+        <Button x:Name="BtnB"
+              Grid.Row="3"
+              Grid.Column="2"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center"
+              Padding="15,5"
+              Content="Bristol"
+              FontSize="20"
+              FontFamily="Book Antiqua"
+              Foreground="#FF242B21"
+              Click="Briston_Click" 
+              Width="124">
+            <Button.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="15"/>
+                </Style>
+            </Button.Resources>
+
         </Button>
     </Grid>
 </Window>
