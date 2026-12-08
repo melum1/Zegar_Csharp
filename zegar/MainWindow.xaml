@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:zegar"
         mc:Ignorable="d"
-        Title="Zegar" Height="520" Width="872" Background="#FF2D352F">
+        Title="Zegar" Height="520" Width="820" Background="#FF2D352F">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
@@ -56,6 +56,7 @@
                    FontSize="22"
                    Foreground="#FF7C8A7C"
                    Text="bdc" 
+                   TextWrapping="NoWrap"
                    />
             <TextBlock x:Name="TxtDataAng"
                    FontFamily="Book Antiqua"
@@ -87,22 +88,48 @@
                    Margin="0,5,0,0"
                    VerticalAlignment="Top"
                    Text="cba"/>
-        
-        <TextBlock x:Name="Odp"
-                   FontSize="60"
-                   Grid.Row="1"
-                   Grid.Column ="2" 
-                   FontStyle="Italic"
-                   FontFamily="Book Antiqua"
-                   Foreground="#FF7C8A7C"
-                   HorizontalAlignment="Center"
-                   Margin="0,5,0,0"
-                   VerticalAlignment="Top"
-                   Text="odpowiedz:"/>
 
-        <TextBlock x:Name="Wynik">
-            
-        </TextBlock>
+        <StackPanel 
+                   Grid.Row="1"
+                   Grid.Column="2"
+                   VerticalAlignment="Center"
+         >
+
+            <TextBlock x:Name="TxtWynik"
+                    Text="Wynik:"
+                    FontSize="60"
+                    FontFamily="Book Antiqua"
+                    FontStyle="Italic"
+                    Foreground="#FF7C8A7C"
+                    TextWrapping="Wrap"
+                    HorizontalAlignment="Left"
+                    MaxWidth="260"
+                    Margin="0,10,0,0">
+                    
+            </TextBlock>
+            <TextBlock x:Name="TxtWynikPog"
+                    FontSize="30"
+                    TextWrapping="Wrap"
+                    FontFamily="Book Antiqua"
+                    FontStyle="Italic"
+                    Foreground="#FF7C8A7C"
+                    HorizontalAlignment="Center"
+                       
+                       >
+                
+            </TextBlock>
+            <TextBlock x:Name="TxtStatus"
+                    Text="Status pobierania.."
+                    FontSize="15"
+                    FontFamily="Courier New"
+                    FontWeight="Bold"
+                    Foreground="black"
+                    TextWrapping="Wrap"
+                    HorizontalAlignment="Left"
+                    MaxWidth="260"
+                    Margin="0,10,0,0">
+            </TextBlock>
+        </StackPanel>
         
         <TextBlock Text=" Pogoda " 
                    Grid.Row ="0"
@@ -158,17 +185,17 @@
                 </Style>
             </Button.Resources>
         </Button>
-        <Button x:Name="BtnB"
+        <Button x:Name="BtnL"
               Grid.Row="3"
               Grid.Column="2"
               HorizontalAlignment="Center"
               VerticalAlignment="Center"
               Padding="15,5"
-              Content="Bristol"
+              Content="London"
               FontSize="20"
               FontFamily="Book Antiqua"
               Foreground="#FF242B21"
-              Click="Briston_Click" 
+              Click ="London_Click" 
               Width="124">
             <Button.Resources>
                 <Style TargetType="Border">

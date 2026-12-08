@@ -1,5 +1,4 @@
 ﻿using System.ComponentModel;
-using System.Globalization;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -11,6 +10,11 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Windows.Threading;
+using System.Globalization;
+using System.Net.Http;
+using System.Threading.Tasks;
+using System.Windows;
+using static System.Net.WebRequestMethods;
 
 namespace zegar
 {
@@ -30,13 +34,13 @@ namespace zegar
             // Ustawia prawdziwą godzinę od razu po uruchomieniu 
             OdswiezCzas();
 
-            // Tworzy stoper odświeżający czas co 1 sekundę
+            // Tworzy stoper odświeżający czas
             _stoper = new DispatcherTimer();
             _stoper.Interval = TimeSpan.FromSeconds(30);
             _stoper.Tick += GdyMinieCzas;
             _stoper.Start();
         }
-        private void GdyMinieCzas(object sender,EventArgs e)
+        private void GdyMinieCzas(object sender, EventArgs e)
         {
             OdswiezCzas();
         }
@@ -55,14 +59,6 @@ namespace zegar
             }
             OdswiezCzas();
         }
-        private void Warszawa_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-        private void Briston_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
         private void OdswiezCzas()
         {
             DateTime teraz = DateTime.Now;
@@ -78,9 +74,44 @@ namespace zegar
                 TxtGodzina.Text = teraz.ToString("hh:mm tt");
                 TxtGodzinaJap.Text = terazTokio.ToString("hh:mm tt");
             }
-            
+
             TxtData.Text = teraz.ToString("dddd, d MMMM yyyy", new CultureInfo("pl-Pl"));
             TxtDataAng.Text = teraz.ToString("dddd, d MMMM yyyy", new CultureInfo("en-Us"));
         }
+        private readonly HttpClient _httpClient = new();
+        private async void Warszawa_Click(object sender, RoutedEventArgs e)
+        {
+            
+            string adresZapW = "https://api.open-meteo.com/v1/forecast?latitude=52.2298&longitude=21.0118&current=temperature_2m,relative_humidity_2m";
+            try
+            {
+                TxtStatus.Text = "Pobieram...";
+                string odpowiedzW = await _httpClient.GetStringAsync(adresZapW);
+                TxtWynikPog.Text = odpowiedzW;
+                TxtStatus.Text = $"Pobrano o {DateTime.Now:HH:mm:ss}";
+            }
+            catch (HttpRequestException)
+            {
+                TxtWynikPog.Text = "BLĄD POŁĄCZENIA!";
+                TxtStatus.Text = "Nie odało się pobrać danych";
+            }
+
+        }
+        private async void London_Click(object sebder, RoutedEventArgs e)
+        {
+            string adresZapL = "https://api.open-meteo.com/v1/forecast?latitude=51.5085&longitude=-0.1257&current=temperature_2m,relative_humidity_2m";
+            
+            try
+            {
+                TxtStatus.Text = "Pobieram...";
+                string odpowiedzL = await _httpClient.GetStringAsync(adresZapL);
+                TxtWynikPog.Text = odpowiedzL;
+                TxtStatus.Text = $"Pobrano o{DateTime.Now:HH:mm:ss}";
+            }
+            catch (HttpRequestException)
+            { 
+            }
+        }
+
     }
 }
