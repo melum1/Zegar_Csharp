@@ -136,7 +136,8 @@ namespace zegar
         private async void GodzinowaL_Click(object sebder, RoutedEventArgs e)
         {
             Stopwatch _stoper = Stopwatch.StartNew();
-            string AdresZapGodzinowaL = "https://api.open-meteo.com/v1/forecast?latitude=51.5085&longitude=-0.1257%252&hourly=temperature_2m";
+            string AdresZapGodzinowaL = "https://api.open-meteo.com/v1/forecast?latitude=51.5085&longitude=-0.1257&hourly=temperature_2m";
+
             try
             {
                
@@ -160,10 +161,13 @@ namespace zegar
             string AdresZapGodzinowaW = "https://api.open-meteo.com/v1/forecast?latitude=52.2298&longitude=21.0118&hourly=temperature_2m";
             try
             {
+                TxtStatus.Text = "Pobieram...";
                 string OdpowiedzGodzinowaW =await _httpClient.GetStringAsync(AdresZapGodzinowaW);
                 _stoper.Stop();
                 _licznik++;
                 TxtLicznik.Text = $"licznik pobrań:{_licznik}";
+                TxtWynikPog.Text = OdpowiedzGodzinowaW;
+                TxtStatus.Text = $"Pobrano o {DateTime.Now:HH:mm:ss}. Powieranie trwało: {_stoper.Elapsed.TotalMilliseconds:F2}";
 
             }
             catch {
