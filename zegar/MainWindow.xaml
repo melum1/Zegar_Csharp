@@ -109,6 +109,29 @@
                     Margin="0,10,0,0">
 
                 </TextBlock>
+                <TextBlock x:Name="TxtMiasto"
+                    FontFamily="Book Antiqua"
+                    FontSize="22"
+                    Foreground="#FF7C8A7C"
+                    Text="W:" 
+                    TextWrapping="NoWrap">
+                    
+                </TextBlock>
+                <TextBlock x:Name="TxtTemp"
+                     FontFamily="Book Antiqua"
+                     FontSize="22"
+                     Foreground="#FF7C8A7C"
+                     Text="temp: " 
+                     TextWrapping="NoWrap">
+
+                </TextBlock>
+                <TextBlock x:Name="TxtPred"
+                    FontFamily="Book Antiqua"
+                    FontSize="22"
+                    Foreground="#FF7C8A7C"
+                    Text="prędkość wiatru: " 
+                    TextWrapping="NoWrap">
+                </TextBlock>
                 <TextBlock x:Name="TxtWynikPog"
                     FontSize="30"
                     TextWrapping="Wrap"

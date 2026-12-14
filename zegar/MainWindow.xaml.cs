@@ -13,7 +13,7 @@ using System.Windows.Threading;
 using System.Globalization;
 using System.Net.Http;
 using System.Threading.Tasks;
-using System.Windows;
+using System.Text.Json;
 using static System.Net.WebRequestMethods;
 using System.Diagnostics;
 
@@ -85,9 +85,9 @@ namespace zegar
         private async void Warszawa_Click(object sender, RoutedEventArgs e)
         {
 
-
+            string adresZapW = "https://api.open-meteo.com/v1/forecast?latitude=52.2298&longitude=21.0118&current=temperature_2m,relative_humidity_2m"; 
             Stopwatch _stoper = Stopwatch.StartNew(); // Tworzy i od razu uruchamia stoper
-            string adresZapW = "https://api.open-meteo.com/v1/forecast?latitude=52.2298&longitude=21.0118&current=temperature_2m,relative_humidity_2m";
+            
             try
             {
                 TxtStatus.Text = "Pobieram...";
@@ -113,7 +113,7 @@ namespace zegar
         private async void London_Click(object sebder, RoutedEventArgs e)
         {
             Stopwatch _stoper = Stopwatch.StartNew();
-            string adresZapL = "https://api.open-meteo.com/v1/forecast?latitude=51.5085&longitude=-0.1257&current=temperature_2m,relative_humidity_2m";
+            string adresZapL = "https://api.open-meteo.com/v1/forecast?latitude=51.5085&longitude=-0.1257&current=temperature_2m,weather_code,wind_speed_10m";
             
             try
             {
@@ -136,7 +136,7 @@ namespace zegar
         private async void GodzinowaL_Click(object sebder, RoutedEventArgs e)
         {
             Stopwatch _stoper = Stopwatch.StartNew();
-            string AdresZapGodzinowaL = "https://api.open-meteo.com/v1/forecast?latitude=51.5085&longitude=-0.1257&hourly=temperature_2m";
+            string AdresZapGodzinowaL = "https://api.open-meteo.com/v1/forecast?latitude=52.2298&longitude=21.0118&current=temperature_2m,weather_code,wind_speed_10m";
 
             try
             {
