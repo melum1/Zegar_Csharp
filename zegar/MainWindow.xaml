@@ -139,6 +139,7 @@
                     FontStyle="Italic"
                     Foreground="#FF7C8A7C"
                     HorizontalAlignment="Center"
+                           Text="text"
                        
                        >
 
