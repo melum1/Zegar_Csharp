@@ -16,6 +16,7 @@ using System.Threading.Tasks;
 using System.Text.Json;
 using static System.Net.WebRequestMethods;
 using System.Diagnostics;
+using System.Windows.Media.Animation;
 
 namespace zegar
 {
@@ -85,9 +86,9 @@ namespace zegar
         private async void Warszawa_Click(object sender, RoutedEventArgs e)
         {
 
-            string adresZapW = "https://api.open-meteo.com/v1/forecast?latitude=52.2298&longitude=21.0118&current=temperature_2m,relative_humidity_2m"; 
+            string adresZapW = "https://api.open-meteo.com/v1/forecast?latitude=52.2298&longitude=21.0118&current=temperature_2m,wind_speed_10m,weather_code";
             Stopwatch _stoper = Stopwatch.StartNew(); // Tworzy i od razu uruchamia stoper
-            
+
             try
             {
                 TxtStatus.Text = "Pobieram...";
@@ -98,7 +99,7 @@ namespace zegar
                 TxtLicznik.Text = $"licznik pobrań:{_licznik}";
                 TxtWynikPog.Text = odpowiedzW;
                 TxtStatus.Text = $"Pobrano o {DateTime.Now:HH:mm:ss}. Powieranie trwało: {_stoper.Elapsed.TotalMilliseconds:F2}";
-                
+
                 // f2 zaokrąglanie do 2 miejsc po przycinku
                 // total.milisec pokazuje tylko milisekundy
             }
@@ -107,17 +108,17 @@ namespace zegar
                 TxtWynikPog.Text = "BLĄD POŁĄCZENIA!";
                 TxtStatus.Text = "Nie odało się pobrać danych";
             }
-            
+
 
         }
         private async void London_Click(object sebder, RoutedEventArgs e)
         {
             Stopwatch _stoper = Stopwatch.StartNew();
             string adresZapL = "https://api.open-meteo.com/v1/forecast?latitude=51.5085&longitude=-0.1257&current=temperature_2m,weather_code,wind_speed_10m";
-            
+
             try
             {
-                
+
                 TxtStatus.Text = "Pobieram...";
                 string odpowiedzL = await _httpClient.GetStringAsync(adresZapL);
                 _stoper.Stop();
@@ -132,7 +133,7 @@ namespace zegar
                 TxtStatus.Text = "Nie odało się pobrać danych";
             }
         }
-        
+
         private async void GodzinowaL_Click(object sebder, RoutedEventArgs e)
         {
             Stopwatch _stoper = Stopwatch.StartNew();
@@ -140,7 +141,7 @@ namespace zegar
 
             try
             {
-               
+
                 TxtStatus.Text = "Pobieram...";
                 string odpowiedzGodzinowaL = await _httpClient.GetStringAsync(AdresZapGodzinowaL);
                 _stoper.Stop();
@@ -149,7 +150,7 @@ namespace zegar
                 TxtWynikPog.Text = odpowiedzGodzinowaL;
                 TxtStatus.Text = $"Pobrano o {DateTime.Now:HH:mm:ss}. Powieranie trwało: {_stoper.Elapsed.TotalMilliseconds:F2}";
             }
-            catch 
+            catch
             {
                 TxtWynikPog.Text = "BLĄD POŁĄCZENIA!";
                 TxtStatus.Text = "Nie odało się pobrać danych";
@@ -162,7 +163,7 @@ namespace zegar
             try
             {
                 TxtStatus.Text = "Pobieram...";
-                string OdpowiedzGodzinowaW =await _httpClient.GetStringAsync(AdresZapGodzinowaW);
+                string OdpowiedzGodzinowaW = await _httpClient.GetStringAsync(AdresZapGodzinowaW);
                 _stoper.Stop();
                 _licznik++;
                 TxtLicznik.Text = $"licznik pobrań:{_licznik}";
@@ -170,7 +171,8 @@ namespace zegar
                 TxtStatus.Text = $"Pobrano o {DateTime.Now:HH:mm:ss}. Powieranie trwało: {_stoper.Elapsed.TotalMilliseconds:F2}";
 
             }
-            catch {
+            catch
+            {
                 TxtWynikPog.Text = "BLĄD POŁACZENIA!";
                 TxtStatus.Text = "Nie udało się pobrać danych";
             }
